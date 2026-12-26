@@ -27,3 +27,8 @@ backend/uploads/
 .idea/
 .DS_Store
 Thumbs.db
+
+backend/credentials/
+backend/token.json
+
+backend/test_gmail.py

@@ -24,16 +24,30 @@ from routes.themes import themes_bp
 from routes.notifications import notifications_bp
 
 
+# Initialize Flask application
 app = Flask(__name__)
 
-# Secret key
+# Flask secret key
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 
-# Image upload folder
-app.config["UPLOAD_FOLDER"] = os.path.join(BASE_DIR, "uploads")
-os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+if not app.config["SECRET_KEY"]:
+    raise RuntimeError(
+        "SECRET_KEY is missing from environment variables."
+    )
 
-# Production session settings
+
+# Image upload configuration
+app.config["UPLOAD_FOLDER"] = os.path.join(
+    BASE_DIR, "uploads"
+)
+
+os.makedirs(
+    app.config["UPLOAD_FOLDER"],
+    exist_ok=True
+)
+
+
+# Session cookie configuration
 app.config["SESSION_COOKIE_SECURE"] = (
     os.getenv("COOKIE_SECURE", "False").lower() == "true"
 )
@@ -42,38 +56,92 @@ app.config["SESSION_COOKIE_SAMESITE"] = os.getenv(
     "COOKIE_SAMESITE", "Lax"
 )
 
+
 # CORS configuration
 frontend_url = os.getenv(
     "FRONTEND_URL",
-    "http://localhost:5173"
+    "https://multi-industry-website-builder.vercel.app"
 )
+
+allowed_origins = [
+    frontend_url.rstrip("/"),
+    "http://localhost:5173",
+    "http://127.0.0.1:5173"
+]
 
 CORS(
     app,
+    origins=allowed_origins,
     supports_credentials=True,
-    origins=[frontend_url]
+    methods=[
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+    ],
+    allow_headers=[
+        "Content-Type",
+        "Authorization"
+    ]
 )
 
-# Register API routes
-app.register_blueprint(auth_bp, url_prefix="/api/auth")
-app.register_blueprint(business_bp, url_prefix="/api/business")
-app.register_blueprint(public_bp, url_prefix="/api/public")
-app.register_blueprint(payment_bp, url_prefix="/api/payment")
-app.register_blueprint(razorpay_payment_bp, url_prefix="/api/razorpay")
-app.register_blueprint(media_bp, url_prefix="/api/media")
-app.register_blueprint(themes_bp, url_prefix="/api/themes")
-app.register_blueprint(notifications_bp, url_prefix="/api/notifications")
+
+# Register API blueprints
+app.register_blueprint(
+    auth_bp,
+    url_prefix="/api/auth"
+)
+
+app.register_blueprint(
+    business_bp,
+    url_prefix="/api/business"
+)
+
+app.register_blueprint(
+    public_bp,
+    url_prefix="/api/public"
+)
+
+app.register_blueprint(
+    payment_bp,
+    url_prefix="/api/payment"
+)
+
+app.register_blueprint(
+    razorpay_payment_bp,
+    url_prefix="/api/razorpay"
+)
+
+app.register_blueprint(
+    media_bp,
+    url_prefix="/api/media"
+)
+
+app.register_blueprint(
+    themes_bp,
+    url_prefix="/api/themes"
+)
+
+app.register_blueprint(
+    notifications_bp,
+    url_prefix="/api/notifications"
+)
 
 
 # Home route
 @app.route("/")
 def home():
     return jsonify({
-        "message": "Multi-Industry Website Builder Backend is running!"
-    })
+        "message": (
+            "Multi-Industry Website Builder Backend "
+            "is running!"
+        )
+    }), 200
 
 
-# Temporary database health-check route
+# Database health-check route
 @app.route("/health/db")
 def database_health():
 
@@ -89,15 +157,20 @@ def database_health():
 
         return jsonify({
             "status": "success",
-            "message": "Render connected to Railway MySQL successfully!"
+            "message": "Database connection successful."
         }), 200
 
     except Exception:
-        app.logger.exception("Database health check failed")
+        app.logger.exception(
+            "Database health check failed"
+        )
 
         return jsonify({
             "status": "error",
-            "message": "Database connection failed. Check Render logs."
+            "message": (
+                "Database connection failed. "
+                "Check backend logs."
+            )
         }), 500
 
     finally:
@@ -117,5 +190,10 @@ def uploaded_file(filename):
     )
 
 
+# Run application locally
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(
+        host="0.0.0.0",
+        port=5000,
+        debug=os.getenv("FLASK_DEBUG", "false").lower() == "true"
+    )
