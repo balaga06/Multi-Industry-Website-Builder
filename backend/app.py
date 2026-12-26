@@ -1,11 +1,17 @@
 
 import os
+
 from flask import Flask, jsonify, send_from_directory
 from flask_cors import CORS
 from dotenv import load_dotenv
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Load environment variables
 load_dotenv(os.path.join(BASE_DIR, ".env"))
+
+# Import database connection
+from db_config import get_db_connection
 
 # Import blueprints
 from routes.auth import auth_bp
@@ -17,6 +23,7 @@ from routes.media import media_bp
 from routes.themes import themes_bp
 from routes.notifications import notifications_bp
 
+
 app = Flask(__name__)
 
 # Secret key
@@ -27,11 +34,19 @@ app.config["UPLOAD_FOLDER"] = os.path.join(BASE_DIR, "uploads")
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
 # Production session settings
-app.config["SESSION_COOKIE_SECURE"] = os.getenv("COOKIE_SECURE", "False").lower() == "true"
-app.config["SESSION_COOKIE_SAMESITE"] = os.getenv("COOKIE_SAMESITE", "Lax")
+app.config["SESSION_COOKIE_SECURE"] = (
+    os.getenv("COOKIE_SECURE", "False").lower() == "true"
+)
+
+app.config["SESSION_COOKIE_SAMESITE"] = os.getenv(
+    "COOKIE_SAMESITE", "Lax"
+)
 
 # CORS configuration
-frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173")
+frontend_url = os.getenv(
+    "FRONTEND_URL",
+    "http://localhost:5173"
+)
 
 CORS(
     app,
@@ -56,6 +71,41 @@ def home():
     return jsonify({
         "message": "Multi-Industry Website Builder Backend is running!"
     })
+
+
+# Temporary database health-check route
+@app.route("/health/db")
+def database_health():
+
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor()
+
+        cursor.execute("SELECT 1")
+        cursor.fetchone()
+
+        return jsonify({
+            "status": "success",
+            "message": "Render connected to Railway MySQL successfully!"
+        }), 200
+
+    except Exception:
+        app.logger.exception("Database health check failed")
+
+        return jsonify({
+            "status": "error",
+            "message": "Database connection failed. Check Render logs."
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection:
+            connection.close()
 
 
 # Serve uploaded images
