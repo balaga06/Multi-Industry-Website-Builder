@@ -4,7 +4,11 @@
 
 A centralized web platform that simplifies website creation through customizable templates, business profile management, and subscription-based plans.
 
-\<p align="left">   \<img src="[https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB](https://img.shields.io/badge/React-20232A?style=for-the-badge\&logo=react\&logoColor=61DAFB)" alt="React" />   \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python" />   \<img src="[https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white](https://img.shields.io/badge/Flask-000000?style=for-the-badge\&logo=flask\&logoColor=white)" alt="Flask" />   \<img src="[https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge\&logo=mysql\&logoColor=white)" alt="MySQL" />   \<img src="[https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge\&logo=vite\&logoColor=white)" alt="Vite" /> \</p>
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 
 ---
 
@@ -12,14 +16,13 @@ A centralized web platform that simplifies website creation through customizable
 
 **Multi-Industry Website Builder** is a full-stack web application designed to help businesses establish their digital presence without requiring extensive technical knowledge.
 
-The platform provides a centralized environment where users can register, manage business information, upload media, explore industry-specific website templates, select subscription plans, and manage their website through an intuitive dashboard.
+The platform provides a centralized environment where users can register, manage business information, upload media, explore industry-specific website templates, select subscription plans, and manage their websites through an intuitive dashboard.
 
-The application combines a React frontend, Python Flask backend, and MySQL database to deliver an integrated website-building experience.
+Built using React.js, Python Flask, and MySQL, the application provides an integrated solution for business information management and website creation.
 
 ## Key Features
 
 ### Authentication and Account Management
-
 - User registration and login.
 - Email OTP verification.
 - Password recovery and reset.
@@ -27,7 +30,6 @@ The application combines a React frontend, Python Flask backend, and MySQL datab
 - Account and profile management.
 
 ### Business Profile Management
-
 - Company information and business descriptions.
 - Industry and contact information.
 - Company logo and founder photo uploads.
@@ -35,14 +37,12 @@ The application combines a React frontend, Python Flask backend, and MySQL datab
 - Business information editing.
 
 ### Client Dashboard
-
 - Centralized business management.
 - Access to submitted business information.
 - Account settings.
 - Notifications and updates.
 
 ### Website Template Management
-
 - Industry-specific website templates.
 - Template previews and demonstrations.
 - Dynamic display of business information.
@@ -50,21 +50,19 @@ The application combines a React frontend, Python Flask backend, and MySQL datab
 
 ### Subscription Plans
 
-| Plan         | Description                     |
-| ------------ | ------------------------------- |
-| Basic        | Essential website features      |
-| Standard     | Additional website capabilities |
-| Professional | Advanced website features       |
-| Premium      | Expanded website capabilities   |
+| Plan | Description |
+|---|---|
+| Basic | Essential website features |
+| Standard | Additional website capabilities |
+| Professional | Advanced website features |
+| Premium | Expanded website capabilities |
 
 ### Payment Management
-
 - Razorpay payment integration interface.
 - Subscription plan selection.
 - Payment testing support.
 
 ### Additional Capabilities
-
 - Google Maps location preview.
 - Image upload and preview.
 - Form validation and error handling.
@@ -73,45 +71,45 @@ The application combines a React frontend, Python Flask backend, and MySQL datab
 
 ## Technology Stack
 
-| Category          | Technologies         |
-| ----------------- | -------------------- |
-| Frontend          | React.js, JavaScript |
-| Build Tool        | Vite                 |
-| Styling           | CSS, Tailwind CSS    |
-| UI Icons          | Lucide React         |
-| Routing           | React Router DOM     |
-| HTTP Client       | Axios                |
-| Backend           | Python, Flask        |
-| API Architecture  | REST APIs            |
-| Database          | MySQL                |
-| Database Hosting  | Railway              |
-| Backend Hosting   | Render               |
-| Frontend Hosting  | Vercel               |
-| Production Server | Gunicorn             |
-| Version Control   | Git, GitHub          |
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript |
+| Build Tool | Vite |
+| Styling | CSS, Tailwind CSS |
+| UI Icons | Lucide React |
+| Routing | React Router DOM |
+| HTTP Client | Axios |
+| Backend | Python, Flask |
+| API Architecture | REST APIs |
+| Database | MySQL |
+| Database Hosting | Railway |
+| Backend Hosting | Render |
+| Frontend Hosting | Vercel |
+| Production Server | Gunicorn |
+| Version Control | Git, GitHub |
 
 ## Application Architecture
 
 The application follows a three-layer architecture.
 
 ```text
-                  USER
-                    |
-                    v
-             REACT FRONTEND
-               (Vite + CSS)
-                    |
-                    v
-                  AXIOS
-              HTTP Requests
-                    |
-                    v
-              FLASK BACKEND
-                (REST APIs)
-                    |
-                    v
-              MYSQL DATABASE
-                 (Railway)
+                    USER
+                      |
+                      v
+              REACT FRONTEND
+                 (Vite)
+                      |
+                      v
+                    AXIOS
+               HTTP Requests
+                      |
+                      v
+               FLASK BACKEND
+                 REST APIs
+                      |
+                      v
+               MYSQL DATABASE
+                  Railway
 ```
 
 - **Presentation Layer:** Manages the user interface, forms, pages, and dashboard.
@@ -167,13 +165,11 @@ Multi-Industry-Website-Builder/
 └── README.md
 ```
 
-*This is a high-level representation of the project structure. Refer to the repository for the actual implementation.*
+*The structure above is a high-level representation. Refer to the repository for the actual implementation.*
 
 ## Installation and Setup
 
 ### Prerequisites
-
-Make sure the following tools are installed:
 
 - Python
 - Node.js and npm
@@ -184,7 +180,6 @@ Make sure the following tools are installed:
 
 ```bash
 git clone https://github.com/balaga06/Multi-Industry-Website-Builder.git
-
 cd Multi-Industry-Website-Builder
 ```
 
@@ -202,7 +197,7 @@ Install dependencies:
 npm install
 ```
 
-Create a `.env` file:
+Create a `.env` file inside the frontend directory:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -214,9 +209,7 @@ Start the development server:
 npm run dev
 ```
 
-Frontend URL:
-
-`http://localhost:5173`
+Frontend URL: `http://localhost:5173`
 
 ### 3. Backend Setup
 
@@ -232,25 +225,23 @@ Create a virtual environment:
 python -m venv venv
 ```
 
-Activate the environment on Windows:
+Activate the virtual environment on Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-Install the required dependencies:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Configure the required environment variables using the provided `.env.example` file.
+Configure the required environment variables using `backend/.env.example`.
 
 Start the Flask application using its configured entry point.
 
-Backend URL:
-
-`http://127.0.0.1:5000`
+Backend URL: `http://127.0.0.1:5000`
 
 ### 4. Database Configuration
 
@@ -262,9 +253,9 @@ Backend URL:
 
 ## Environment Configuration
 
-The application uses environment variables to manage configuration separately from application code.
+The application uses environment variables to separate configuration from application code.
 
-**Frontend `.env`:**
+**Frontend configuration:**
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -281,10 +272,10 @@ Refer to `backend/.env.example` for the required application and database enviro
 The application uses the following deployment infrastructure:
 
 | Component | Platform |
-| --------- | -------- |
-| Frontend  | Vercel   |
-| Backend   | Render   |
-| Database  | Railway  |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | Railway |
 
 ### Live Application
 
